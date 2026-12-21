@@ -1,0 +1,16 @@
+NET "clk" TNM_NET = "clk";
+TIMESPEC "TS_clk" = PERIOD "clk" 10.5 ns HIGH 50 %;
+# Start of Constraints extracted by Floorplanner from the Design
+
+INST "Svec_*" AREA_GROUP = "SVECS";
+# we need 1024 FFs, one slice has two, so one column has 128, hence 8 columns are needed
+AREA_GROUP "SVECS" RANGE = SLICE_X4Y0:SLICE_X11Y63;
+# INST "Ipopcount_Iadder1*" AREA_GROUP = "ADDLVL1";
+# INST "Ipopcount_Iadder2*" AREA_GROUP = "ADDLVL2";
+# place the low level adders into the same cells
+# AREA_GROUP "ADDLVL1" RANGE = SLICE_X4Y0:SLICE_X11Y63;
+# AREA_GROUP "ADDLVL2" RANGE = SLICE_X4Y0:SLICE_X19Y63;
+# INST  "Svec_*" LOC=
+INST "Ipopcount_Iregister5*" AREA_GROUP = "REGLVL5";
+# these are 192 flipflops (why?!)
+AREA_GROUP "REGLVL5" RANGE = SLICE_X25Y0:SLICE_X27Y63;
